@@ -21,7 +21,7 @@ class Config:
     use_verifier: bool = True  # second, skeptical model pass that challenges each AI finding
 
 
-def load_config(directory: str = ".") -> Config:
+def load_config(directory: str | Path = ".") -> Config:
     cfg = Config()
     p = Path(directory) / ".reviewrc.json"
     if p.is_file():
@@ -29,9 +29,13 @@ def load_config(directory: str = ".") -> Config:
             data = json.loads(p.read_text())
         except json.JSONDecodeError as e:
             raise SystemExit(f"error: {p} is not valid JSON: {e}") from e
+        if not isinstance(data, dict):
+            raise SystemExit(f"error: {p} must contain a JSON object")
         known = {f.name for f in fields(Config)}
         for k, v in data.items():
             if k not in known:
                 raise SystemExit(f"error: unknown option '{k}' in {p}")
+            if k == "max_chunk_lines" and (type(v) is not int or v < 1):
+                raise SystemExit(f"error: max_chunk_lines must be a positive integer in {p}")
             setattr(cfg, k, v)
     return cfg

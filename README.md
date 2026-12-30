@@ -63,6 +63,9 @@ Drop a `.reviewrc.json` in the directory you run from (see `.reviewrc.example.js
 }
 ```
 
+`max_chunk_lines` limits the number of lines sent to the model in a chunk. It
+defaults to 220 and accepts positive integers.
+
 ## Rate a whole repository
 
 `--repo` (CLI) or the **Whole repository** tab (web UI) answers *"how good is this project and what must change?"*

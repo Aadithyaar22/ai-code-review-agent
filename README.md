@@ -160,6 +160,9 @@ A labeled benchmark lives in `eval/`: a **58-case dev set** and a separate **25-
 
 ## Tests
 
+GitHub Actions runs the offline unit suite on pull requests and on pushes to main.
+The live Ollama tests run only when explicitly selected.
+
 ```bash
 pip install -r requirements-dev.txt
 pytest              # fast unit tests, no model needed

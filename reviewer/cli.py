@@ -179,17 +179,18 @@ async def run(args: argparse.Namespace) -> int:
         return await run_repo(args, cfg)
 
     targets: list[Target] = []
+    review_diff = args.staged or args.diff is not None
     try:
-        if args.staged or args.diff is not None:
+        if review_diff:
             targets += collect_diff(args.staged, args.diff or None, cfg.ignore_paths)
-            if not targets:
-                print("No reviewable changes.", file=sys.stderr)
-                return 0
         targets += collect_paths(args.paths, cfg.ignore_paths)
     except gitutil.GitError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     if not targets:
+        if review_diff:
+            print("No reviewable changes.", file=sys.stderr)
+            return 0
         build_parser().error("nothing to review: give files/dirs, -, --staged or --diff")
 
     progress = lambda m: print(m, file=sys.stderr)

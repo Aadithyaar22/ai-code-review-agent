@@ -37,5 +37,7 @@ def load_config(directory: str | Path = ".") -> Config:
                 raise SystemExit(f"error: unknown option '{k}' in {p}")
             if k == "max_chunk_lines" and (type(v) is not int or v < 1):
                 raise SystemExit(f"error: max_chunk_lines must be a positive integer in {p}")
+            if k == "min_confidence" and (type(v) not in (int, float) or not 0 <= v <= 1):
+                raise SystemExit(f"error: min_confidence must be a number between 0 and 1 inclusive in {p}")
             setattr(cfg, k, v)
     return cfg

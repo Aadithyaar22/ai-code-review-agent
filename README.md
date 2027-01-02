@@ -66,6 +66,11 @@ Drop a `.reviewrc.json` in the directory you run from (see `.reviewrc.example.js
 `max_chunk_lines` limits the number of lines sent to the model in a chunk. It
 defaults to 220 and accepts positive integers.
 
+`min_confidence` filters out model findings below the threshold. It defaults to
+`0.5` and accepts JSON numbers from `0` through `1`, inclusive. Use
+`"min_confidence": 0.75` to raise the threshold. Quoted numbers, booleans and
+other invalid values stop the CLI before review begins. Static checks are unaffected.
+
 ## Rate a whole repository
 
 `--repo` (CLI) or the **Whole repository** tab (web UI) answers *"how good is this project and what must change?"*
